@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apostas do Neguinho 🎲</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      margin: 0;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+    h1 {
+      color: #00ffcc;
+    }
+    #saldo {
+      font-weight: bold;
+      color: #ffd700;
+    }
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 30px;
+    }
+    .aposta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      transition: 0.3s;
+    }
+    .aposta:hover {
+      background: rgba(0, 255, 204, 0.1);
+    }
+    .descricao { flex: 2; }
+    .odd { flex: 0.5; text-align: center; color: #00ffcc; }
+    .valor { flex: 1; text-align: right; }
+    input[type="number"] {
+      width: 80px;
+      padding: 6px;
+      border-radius: 6px;
+      border: none;
+      text-align: right;
+      font-weight: bold;
+      background: #fff;
+    }
+    button {
+      margin-left: 10px;
+      padding: 8px 14px;
+      background: linear-gradient(90deg, #00ffcc, #0099ff);
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #00ffaa, #00ccff);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🃏 Apostas do Neguinho</h1>
+    <div id="saldo">Créditos: R$ 1.000,00</div>
+  </header>
+  <main>
+    <div class="aposta">
+      <div class="descricao">Neguinho vai postar foto com a música do Ferrugem - “Apaguei pra todos”</div>
+      <div class="odd">Odd 1.03</div>
+      <div class="valor">
+        <input type="number" min="1" placeholder="R$">
+        <button onclick="apostar(1.03, this)">Apostar</button>
+      </div>
+    </div>
+    <div class="aposta">
+      <div class="descricao">Neguinho vai postar uma foto com ela com a frase “Fiquei com tanto medo de te perder”</div>
+      <div class="odd">Odd 1.35</div>
+      <div class="valor">
+        <input type="number" min="1" placeholder="R$">
+        <button onclick="apostar(1.35, this)">Apostar</button>
+      </div>
+    </div>
+    <div class="aposta">
+      <div class="descricao">Neguinho não vai postar mais nada</div>
+      <div class="odd">Odd 1.90</div>
+      <div class="valor">
+        <input type="number" min="1" placeholder="R$">
+        <button onclick="apostar(1.90, this)">Apostar</button>
+      </div>
+    </div>
+    <div class="aposta">
+      <div class="descricao">Neguinho vai apagar as fotos</div>
+      <div class="odd">Odd 3.30</div>
+      <div class="valor">
+        <input type="number" min="1" placeholder="R$">
+        <button onclick="apostar(3.30, this)">Apostar</button>
+      </div>
+    </div>
+    <div class="aposta">
+      <div class="descricao">Neguinho vai acabar o casamento 😱</div>
+      <div class="odd">Odd 1000</div>
+      <div class="valor">
+        <input type="number" min="1" placeholder="R$">
+        <button onclick="apostar(1000, this)">Apostar</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    let saldo = 1000;
+    function apostar(odd, botao) {
+      const input = botao.previousElementSibling;
+      const valor = parseFloat(input.value);
+      if (isNaN(valor) || valor <= 0) {
+        alert("Digite um valor válido para apostar!");
+        return;
+      }
+      if (valor > saldo) {
+        alert("Saldo insuficiente!");
+        return;
+      }
+      saldo -= valor;
+      document.getElementById('saldo').textContent = "Créditos: R$ " + saldo.toFixed(2);
+      alert(`Você apostou R$ ${valor.toFixed(2)} na odd ${odd.toFixed(2)}! Boa sorte 🍀`);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
